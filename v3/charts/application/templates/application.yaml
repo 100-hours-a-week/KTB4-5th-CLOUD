@@ -85,6 +85,12 @@ spec:
             {{- toYaml $.Values.resources | nindent 12 }}
           startupProbe:
             {{- toYaml $.Values.startupProbe | nindent 12 }}
+          {{- with $.Values.preStopSleepSeconds }}
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ . }}
+          {{- end }}
           readinessProbe:
             {{- toYaml $.Values.readinessProbe | nindent 12 }}
           livenessProbe:

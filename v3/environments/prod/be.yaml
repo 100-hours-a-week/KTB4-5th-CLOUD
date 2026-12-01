@@ -1,5 +1,7 @@
 # 처음 이미지는 2026-11-09 stage와 같은 digest입니다. 이후에는 prod 승인 흐름(prod-approval.yml → v3-prod-image.yml)만 바꿉니다.
 name: be
+# Pod 종료 시 ALB가 대상을 제외할 시간을 확보합니다.
+preStopSleepSeconds: 15
 port: 8080
 colors:
   blue: {image: ghcr.io/100-hours-a-week/ktb4-5th-be@sha256:1be933da591eefae4c16ecf871b852c3e395128f95858462d36f8f8b6b928fa5, replicas: 2}
